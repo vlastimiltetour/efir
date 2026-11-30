@@ -125,9 +125,13 @@
       </label> {% endfor %} 
     </fieldset>
 
-     <fieldset> 
+     <fieldset id="color-group"> 
       <label>Barva</label>
-   
+      {% for color_value in filter_form.color %}
+      <label class="checkbox"> 
+        {{ color_value.tag }} 
+        {{ color_value.choice_label }} 
+      </label> {% endfor %} 
     </fieldset>
 
     <button id="reset-filters" type="button">

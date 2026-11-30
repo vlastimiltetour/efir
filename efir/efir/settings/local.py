@@ -9,6 +9,11 @@ ifconfig | grep "inet"
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
+# Serve static files from the local filesystem during local development.
+STATIC_URL = "/static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
+STATICFILES_STORAGE = "django.contrib.staticfiles.storage.StaticFilesStorage"
+
 # Database
 # https://docs.djangoproject.com/en/4.1/ref/settings/#databases
 

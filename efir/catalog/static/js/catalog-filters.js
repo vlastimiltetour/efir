@@ -8,10 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const resetButton = document.getElementById("reset-filters");
     const productGridContainer = document.getElementById("product-grid-container");
 
-    
-
     function setPanelOpen(open) {
-        console.log('panel is open')
 
         panel.classList.toggle("is-open", open);
         //overlay.classList.toggle("is-open", open);
@@ -47,7 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         let count = 0; // let je mutable 
 
-        const checkedInputs = document.querySelectorAll('.cut-options:checked, .size-options:checked, .category-options:checked');
+        const checkedInputs = document.querySelectorAll('.cut-options:checked, .size-options:checked, .category-options:checked, .color-options:checked');
 
         count += checkedInputs.length;
 
@@ -70,6 +67,10 @@ document.addEventListener("DOMContentLoaded", () => {
         const categoryOptions = [
             ...document.querySelectorAll(".category-options")
         ]
+
+        const colorOptions = [
+            ...document.querySelectorAll(".color-options")
+        ]
             
         const cutOptions = [
             ...document.querySelectorAll(".cut-options") // 1. nabrat hodnoty z forms.py
@@ -88,7 +89,7 @@ document.addEventListener("DOMContentLoaded", () => {
         categoryOptions.filter(input => input.checked).forEach(input => params.append("category", input.value));
         cutOptions.filter(input => input.checked).forEach(input => params.append("cut", input.value));
         sizeOptions.filter(input => input.checked).forEach(input => params.append("size", input.value));
-        
+        colorOptions.filter(input => input.checked).forEach(input => params.append("color", input.value));
 
         // Sestavíme novou URL (např. /katalog/?category=Sety&cut=Brazilky)
         const newUrl = `${window.location.pathname}?${params.toString()}`;
@@ -108,11 +109,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 
                 // Najdeme mřížku uvnitř té stáhnuté stránky
                 const newGrid = doc.getElementById("product-grid-container");
-
-
                 const newSizeGroup = doc.getElementById("size-group");
                 const newCutGroup = doc.getElementById("cut-group");
                 const newCategoryGroup = doc.getElementById("category-group");
+                const newColorGroup = doc.getElementById("color-group");
 
                 if (newGrid && productGridContainer) {
                     // Vyměníme obsah
@@ -131,6 +131,10 @@ document.addEventListener("DOMContentLoaded", () => {
                     document.getElementById("category-group").innerHTML = newCategoryGroup.innerHTML;
                 }
 
+                if (newColorGroup) {
+                    document.getElementById("color-group").innerHTML = newColorGroup.innerHTML;
+                }
+
                 window.history.pushState({}, "", newUrl);
 
         } catch (error) {
@@ -146,7 +150,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-  
    
     document.addEventListener("click", (event) => {
     if (event.target.closest("#reset-filters")) {
@@ -156,7 +159,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (sortBy) sortBy.value = "default";
 
-        document.querySelectorAll(".cut-options, .size-options, .category-options").forEach(input => {
+        document.querySelectorAll(".cut-options, .size-options, .category-options, .color-options").forEach(input => {
             input.checked = false;
         });
 

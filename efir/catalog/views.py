@@ -62,7 +62,7 @@ def home(request, category_slug=None):
     products = Product.objects.filter(active=True, category__name="Celé sety").exclude(
         category__name="Dárkové certifikáty"
     )[:9]
-    subscribe_form = SubscribeForm(request.POST) 
+    subscribe_form = SubscribeForm(request.POST)
 
     return render(
         request,
@@ -118,6 +118,7 @@ def catalog_product_list(request, category_slug=None):
     filter_form = FilterForm(request.GET or None)
 
     size_selection = request.GET.getlist("size")
+    color_selection = request.GET.getlist("color")
     cut_selection = request.GET.getlist("cut")
     zpusob_vyroby = request.GET.getlist(
         "brand"
@@ -159,6 +160,9 @@ def catalog_product_list(request, category_slug=None):
     # Velikosti
     if size_selection:
         query_filters &= Q(inventory__size__in=size_selection)
+
+    if color_selection:
+        query_filters &= Q(variants__color__name__in=color_selection)
 
     # Applikujeme filtry na queryset
 

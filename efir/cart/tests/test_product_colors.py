@@ -6,7 +6,8 @@ from django.urls import reverse
 
 from cart.cart import Cart
 from cart.forms import CartAddProductForm
-from catalog.models import Category, Color, Product, ProductVariant, ZpusobVyroby
+from catalog.models import (Category, Color, Product, ProductVariant,
+                            ZpusobVyroby)
 from orders.models import OrderItem
 
 
@@ -44,9 +45,7 @@ def add_to_cart_data(color="Modrá"):
 
 @pytest.mark.django_db
 def test_add_form_only_accepts_a_color_assigned_to_the_product(product):
-    valid_form = CartAddProductForm(
-        product.pk, data=add_to_cart_data(color="Modrá")
-    )
+    valid_form = CartAddProductForm(product.pk, data=add_to_cart_data(color="Modrá"))
     invalid_form = CartAddProductForm(
         product.pk, data=add_to_cart_data(color="Červená")
     )
