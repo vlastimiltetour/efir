@@ -14,9 +14,7 @@ services:
   app:
     build: .
     command: >
-      sh -c "python ./efir/manage.py collectstatic --no-input &&
-
-            python ./efir/manage.py makemigrations --no-input &&
+      sh -c "python ./efir/manage.py makemigrations --no-input &&
             python ./efir/manage.py migrate --no-input &&
             ./wait-for-it.sh db:5432 -- uwsgi --ini /code/config/uwsgi/uwsgi.ini"
       
@@ -28,6 +26,8 @@ services:
       - POSTGRES_DB=${POSTGRES_DB}
       - POSTGRES_USER=${POSTGRES_USER}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
     depends_on:
       - db
   nginx:
