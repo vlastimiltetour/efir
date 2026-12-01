@@ -2,9 +2,8 @@ from django import forms
 from django.core.validators import EmailValidator
 from django_recaptcha.fields import ReCaptchaField
 
-from catalog.models import Category, Product
+from catalog.models import Category, Product, ProductVariant
 from inventory.models import Inventory
-
 
 class ContactForm(forms.Form):
     captcha = ReCaptchaField()
@@ -80,16 +79,14 @@ class FilterForm(forms.Form):
 
         return knickers + bras
 
-    def __init__(
-        self, *args, **kwargs
-    ):  
+    def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
         filter_selections = {
             "category": self.data.getlist("category") if self.data else [],
             "cut": self.data.getlist("cut") if self.data else [],
             "size": self.data.getlist("size") if self.data else [],
-            # "color": self.data.getlist("category") if self.data else [],
+            "color": self.data.getlist("color") if self.data else [],
         }
 
         def get_filtered_queryset(base_qs, excluded_fields, mappings):
@@ -105,17 +102,26 @@ class FilterForm(forms.Form):
         category_mappings = {
             "cut": "products__short_description__in",
             "size": "products__inventory__size__in",
+            "color": "products__variants__color__name__in",
         }
 
         size_mappings = {
             "category": "product__category__name__in",  # Jde přes product k názvu kategorie
             "cut": "product__short_description__in",  # Jde přes product ke střihu
+            "color": "product__variants__color__name__in",
         }
 
-        cut_mappings = {"category": "category__name__in", "size": "inventory__size__in"}
+        cut_mappings = {
+            "category": "category__name__in",
+            "size": "inventory__size__in",
+            "color": "variants__color__name__in",
+        }
 
-        def get_productset_sizes():
-            pass
+        color_mappings = {
+            "cut": "product__short_description__in",
+            "size": "product__inventory__size__in",
+            "category": "product__category__name__in",
+        }
 
         # if category
         category_qs = get_filtered_queryset(
@@ -130,20 +136,23 @@ class FilterForm(forms.Form):
             Product.objects.exclude(category=4).filter(active=True), "cut", cut_mappings
         )
         # if color
+        color_qs = get_filtered_queryset(
+            ProductVariant.objects.all(), "color", color_mappings
+        )
 
+        print("color_qs", color_qs)
         try:
             size_qs = size_qs.distinct()
             size_qs = size_qs.values_list("size")
-            # TODO here I can adjust to add productset sizes
             letters_only = [size[0].strip("()") for size in size_qs if size[0]]
             sorted_sizes = sorted(letters_only, key=self.custom_sort)
             resorted_sizes = self.prioritize_sizes(sorted_sizes)
             size_choices = [(size, size) for size in resorted_sizes]
 
-            
+            available_colors = color_qs.values_list("color__name", flat=True).distinct()
+            color_choices = [(color, color) for color in available_colors]
+
             cuts_all = cuts_qs.values_list("short_description").distinct()
-            # TODO remove cuts from productsets 
-    
             cuts_letters_only = [x[0].strip("()") for x in cuts_all if x[0]]
             cuts_all_list = sorted(list(set(cuts_letters_only)))
             cuts_all_list = [(i, i) for i in cuts_all_list]
@@ -156,6 +165,15 @@ class FilterForm(forms.Form):
         except ValueError as e:
             print("error type of e", e)
             categories = []
+
+        
+        self.fields["color"] = forms.MultipleChoiceField(
+            widget=forms.CheckboxSelectMultiple(attrs={"class": "color-options"}),
+            choices=color_choices,
+            initial=self.data.getlist("color") if self.data else [],
+            label="Barva",
+            required=False,
+        )
 
         self.fields["size"] = forms.MultipleChoiceField(
             widget=forms.CheckboxSelectMultiple(attrs={"class": "size-options"}),
@@ -197,7 +215,6 @@ class FilterForm(forms.Form):
 
 
 class CreateSetForm(forms.Form):
-    # captcha = ReCaptchaField()
 
     name = forms.CharField(
         label="Vaše jméno",
