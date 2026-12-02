@@ -24,7 +24,6 @@ logging.getLogger("botocore").setLevel(logging.CRITICAL)
 logging.getLogger("boto3").setLevel(logging.CRITICAL)
 
 
-
 try:
     logging.info("Loading local Env Module")
     import dotenv
@@ -64,7 +63,6 @@ AUTHENTICATION_BACKENDS = (
 
 
 INSTALLED_APPS = [
-
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -89,9 +87,9 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
-    "django.middleware.cache.UpdateCacheMiddleware", # caching page for scrolling restoration
+    "django.middleware.cache.UpdateCacheMiddleware",  # caching page for scrolling restoration
     "django.middleware.common.CommonMiddleware",
-    "django.middleware.cache.FetchFromCacheMiddleware", # caching page for scrolling restoration
+    "django.middleware.cache.FetchFromCacheMiddleware",  # caching page for scrolling restoration
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.middleware.locale.LocaleMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
@@ -184,7 +182,7 @@ DATA_UPLOAD_MAX_MEMORY_SIZE = 20971520  # 20 MB
 FILE_UPLOAD_MAX_MEMORY_SIZE = 20971520  # 20 MB
 
 AWS_S3_ENDPOINT_URL = (
-    #"https://etb.fra1.digitaloceanspaces.com"  # Change to your region's endpoint
+    # "https://etb.fra1.digitaloceanspaces.com"  # Change to your region's endpoint
     "https://etb.fra1.digitaloceanspaces.com"
 )
 
@@ -261,7 +259,6 @@ AWS_S3_OBJECT_PARAMETERS = {
 # Static files settings: this works
 STATIC_URL = "https://etb.fra1.cdn.digitaloceanspaces.com/static/"
 STATICFILES_STORAGE = "storages.backends.s3boto3.S3Boto3Storage"
-
 
 
 # Public media files

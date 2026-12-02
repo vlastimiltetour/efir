@@ -5,6 +5,7 @@ from django_recaptcha.fields import ReCaptchaField
 from catalog.models import Category, Product, ProductVariant
 from inventory.models import Inventory
 
+
 class ContactForm(forms.Form):
     captcha = ReCaptchaField()
 
@@ -166,7 +167,6 @@ class FilterForm(forms.Form):
             print("error type of e", e)
             categories = []
 
-        
         self.fields["color"] = forms.MultipleChoiceField(
             widget=forms.CheckboxSelectMultiple(attrs={"class": "color-options"}),
             choices=color_choices,
@@ -215,7 +215,6 @@ class FilterForm(forms.Form):
 
 
 class CreateSetForm(forms.Form):
-
     name = forms.CharField(
         label="Vaše jméno",
         max_length=50,

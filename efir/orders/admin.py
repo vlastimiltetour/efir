@@ -25,7 +25,7 @@ class OrderItemInline(admin.TabularInline):
         "zpusob_vyroby",
         "order",
         "velikost",
-        "poznamka",
+        "color",
         "price",
         "quantity",
         "slevovy_kod",
@@ -67,6 +67,7 @@ class OrderAdmin(admin.ModelAdmin):
     def get_urls(self):
         urls = super().get_urls()
 
+
         custom_urls = [
             path(
                 "<int:order_id>/cancel/",
@@ -91,7 +92,7 @@ class OrderAdmin(admin.ModelAdmin):
 
     # Define the button visuals
     def cancel_button(self, obj):
-        if not obj or obj.status == "S":
+        if not obj or obj.status == "S" or not obj.pk:
             return ""
 
         url = reverse("admin:orders-order-cancel", args=[obj.pk])
