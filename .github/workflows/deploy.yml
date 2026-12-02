@@ -71,8 +71,8 @@ jobs:
 
       - name: Upload static files to DigitalOcean Spaces
         env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.DO_SPACES_KEY }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.DO_SPACES_SECRET }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         run: >-
           /tmp/awscli-env/bin/aws s3 sync efir/staticfiles/ s3://etb/static/
           --endpoint-url https://fra1.digitaloceanspaces.com
