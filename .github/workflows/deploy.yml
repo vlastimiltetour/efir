@@ -102,6 +102,7 @@ jobs:
 
             # Execute dumpdata inside the running 'app' container
             docker compose exec -T app python ./efir/manage.py dumpdata \
+              --verbosity 2 \
               --exclude auth.permission \
               --exclude contenttypes \
               --format=json > "${BACKUP_FILE}"
