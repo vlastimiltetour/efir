@@ -66,11 +66,11 @@
       <div class="col-md-6">
           <div class="product-image-container">
             {% if product.new %}
-            <div class="discount-circle-product-detail" style="font-size: 17px !important;"> NEW </div>
+            <div class="discount-circle-product-detail badge-new" style="font-size: 17px !important;"> NEW </div>
             {% elif product.skladem_na_miru %}
-            <div class="discount-circle-product-detail" style="font-size: 90%; text-align: center;"> SKLADEM<br>I&nbsp;NA MíRU  </div>
+            <div class="discount-circle-product-detail badge-stock" style="font-size: 90%; text-align: center;"> SKLADEM<br>I&nbsp;NA MíRU  </div>
             {% elif product.bestseller %}
-            <div class="discount-circle-product-detail" style="font-size: 90%;"> BESTSELLER </div>
+            <div class="discount-circle-product-detail badge-bestseller" style="font-size: 90%;"> BESTSELLER </div>
             {% endif %}
                
 
@@ -685,12 +685,12 @@
            {% if r_product.discount %}
            <div class="discount-circle"> - {{ r_product.discount }} % </div>
            {% elif r_product.new %}
-           <div class="discount-circle"> NEW </div>
+           <div class="discount-circle badge-new"> NEW </div>
            {% elif r_product.limited %}
            <div class="discount-circle"> LIMITOVANÁ EDICE </div>
            {% endif %}
            {% if r_product.is_na_miru %}
-           <div class="discount-circle"> NA MÍRU </div>
+           <div class="discount-circle badge-stock"> NA MÍRU </div>
            {% endif %}
 
 

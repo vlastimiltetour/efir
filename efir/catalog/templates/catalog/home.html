@@ -111,7 +111,7 @@
                 loading="lazy"
                 decoding="async"
                 alt="{{ novinka.name }}">
-                <div class="discount-circle" style="font-size: 80%;"> NEW </div>
+                <div class="discount-circle badge-new" style="font-size: 80%;"> NEW </div>
               
         
                 <div class="card-body d-flex flex-column" style="padding: 1rem;">
@@ -167,15 +167,15 @@
               width="500" 
               loading="lazy"
               decoding="async">
-              <div class="discount-circle"> BESTSELLER </div>
+              <div class="discount-circle badge-bestseller"> BESTSELLER </div>
               {% if bestseller.discount %}
               <div class="discount-circle"> - {{ bestseller.discount }} % </div>
               {% elif bestseller.new %}
-              <div class="discount-circle"> NEW </div>
+              <div class="discount-circle badge-new"> NEW </div>
               {% elif bestseller.limited %}
               <div class="discount-circle"> LIMITOVANÁ EDICE </div>
               {% elif product.skladem_na_miru %}
-              <div class="discount-circle"> SKLADEM<br>I&nbsp;NA MíRU </div>
+              <div class="discount-circle badge-stock"> SKLADEM<br>I&nbsp;NA MíRU </div>
               {% endif %}
       
               <div class="card-body d-flex flex-column" style="padding: 1rem;">
@@ -245,12 +245,12 @@
                   {% if product.discount %}
                   <div class="discount-circle"> - {{ product.discount }} % </div>
                   {% elif product.new %}
-                  <div class="discount-circle"> NEW </div>
+                  <div class="discount-circle badge-new"> NEW </div>
                   {% elif product.limited %}
                   <div class="discount-circle" style="font-size: 50%;"> LIMITOVANÁ EDICE </div>
                   {% endif %}
                   {% if product.skladem_na_miru %}
-                  <div class="discount-circle"> SKLADEM<br>I&nbsp;NA MíRU </div>
+                  <div class="discount-circle badge-stock"> SKLADEM<br>I&nbsp;NA MíRU </div>
                   {% endif %}
 
 

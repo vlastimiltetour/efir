@@ -196,11 +196,11 @@
                 <div class="discount-circle" style="background-color: #990000; font-size: 15px;"> -{{ product.discount }} % </div>
 
                 {% elif product.new %}
-                <div class="discount-circle"> NEW </div>
+                <div class="discount-circle badge-new"> NEW </div>
                 {% elif product.limited %}
                 <div class="discount-circle"> LIMITOVANÁ EDICE </div>
                 {% elif product.skladem_na_miru %}
-                <div class="discount-circle">SKLADEM<br>I&nbsp;NA MíRU </div>
+                <div class="discount-circle badge-stock">SKLADEM<br>I&nbsp;NA MíRU </div>
                 {% endif %}
               </div>
             {% endwith %}
