@@ -198,7 +198,7 @@ class Cart:
 
         zasilkovna_prices = {"CZ": 125, "SK": 150}
 
-        parcelbox = {"CZ": 109, "SK": 130, "PL": 130, "DE": 130}
+        parcelbox = {"CZ": 130, "SK": 130, "PL": 130, "DE": 130}
 
         for item_id, item_details in self.cart.items():
             print("this is item zpusob vyroby")
