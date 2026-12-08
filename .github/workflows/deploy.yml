@@ -100,6 +100,9 @@ jobs:
 
             echo "Creating database backup to ${BACKUP_FILE}..."
 
+            echo "Deleting obsolete backups"
+            ls -1tp ./backups/db_backup_*.json 2>/dev/null | tail -n +4 | xargs -r rm -f --
+
             # Execute dumpdata inside the running 'app' container
             docker compose exec -T app python ./efir/manage.py dumpdata \
               --verbosity 2 \
@@ -108,6 +111,8 @@ jobs:
               --format=json > "${BACKUP_FILE}"
 
             echo "Backup successfully created."
+
+
 
             # Pull the latest code from the repository
             git pull origin ${{ github.ref_name }}
