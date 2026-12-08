@@ -421,7 +421,13 @@ class Cart:
         return round(total_price_after_discount, 0)
 
     def transfer_discount_to_orders(self):
-        return self.get_total_price_after_discount() - self.get_total_price()
+        total = self.get_total_price()
+        total_after_discount = self.get_total_price_after_discount()
+
+        if not self.coupon:
+            return 0
+
+        return min(total_after_discount - total, 0)
 
     def amount_to_free_delivery(self):
         amount = 4000 - int(self.get_total_price())
