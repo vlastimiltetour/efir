@@ -210,13 +210,16 @@ class OrderAdmin(admin.ModelAdmin):
     send_manual_confirmation.short_description = "Send Manual Confirmation"
 
     def download_label(self, obj):
+        if obj.shipping not in ("P", "D"):
+            return "-"
+        
         if obj.label:
             file_name = obj.label.split("/")[-1].replace(".pdf", "")
             url = reverse("orders:download_ppl_label", args=[file_name])
             return mark_safe(f'<a href="{url}" download>PPL Etiketa</a>')
         else:
             url = reverse("stripepayment:manually_create_PPL", args=[obj.id])
-            return mark_safe(f'<a href="{url}">Vytvořit etiketu</a>')
+            return mark_safe(f'<a href="{url}">Vytvořit PPL etiketu</a>')
 
     download_label.short_description = "PDF Label"
 
