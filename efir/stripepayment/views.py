@@ -556,9 +556,11 @@ def manual_payment_completed(request, order_id, vendor_type):
 
 
 def manually_create_PPL(request, order_id):
-    ppl_create_label_view(request, order_id)
+    response = ppl_create_label_view(request, order_id)
 
-    if responses.status_code >= 400: # TODO this throws an error
+    print(response)
+    
+    if response.status_code >= 400: # TODO this throws an error
         messages.error(request, "Vytvoření PPL štítku se nezdařilo.")
     else:
         messages.success(request, "PPL zásilka a štítek byly vytvořeny.")
