@@ -9,6 +9,9 @@ import unidecode
 from django.conf import settings
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render, reverse
+from django.contrib import messages
+from django.shortcuts import redirect
+from http.client import responses
 
 from efir.settings.base import ZASILKOVNA_SECRET
 from orders.models import Order, OrderItem
@@ -549,9 +552,17 @@ def manual_payment_completed(request, order_id, vendor_type):
     return render(request, "stripe/completed.html", {"order": order})
 
 
-from django.shortcuts import redirect
+
 
 
 def manually_create_PPL(request, order_id):
-    ppl_create_label_view(request, order_id)
-    return redirect("admin:orders_order_changelist")  # or wherever you want
+    response = ppl_create_label_view(request, order_id)
+
+    print(response)
+    
+    if response.status_code >= 400: # TODO this throws an error
+        messages.error(request, "Vytvoření PPL štítku se nezdařilo.")
+    else:
+        messages.success(request, "PPL zásilka a štítek byly vytvořeny.")
+
+    return redirect("admin:orders_order_changelist") 
