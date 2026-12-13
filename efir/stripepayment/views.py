@@ -7,11 +7,9 @@ import requests
 import stripe
 import unidecode
 from django.conf import settings
+from django.contrib import messages
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render, reverse
-from django.contrib import messages
-from django.shortcuts import redirect
-from http.client import responses
 
 from efir.settings.base import ZASILKOVNA_SECRET
 from orders.models import Order, OrderItem
@@ -454,16 +452,10 @@ def ppl_create_shipment_payload(request, order_id):
     # order_id = 289
     order = get_object_or_404(Order, id=order_id)
 
-    print("this is order country", order.country, type(order.country))
+    logger.info("this is order country %s", order.country)
 
-    '''#if shipping_type == "P"
-    if order.country == "CZ":
-        product_type = "BUSS"
-    else:
-        product_type = "CONN"
-    #elif shipping_type == "D"'''
     product_type = get_product_type(order)
-    print("this is product type", product_type)
+    logger.info("this is product type %s", product_type)
 
     payload = {
         "returnChannel": {"type": "Email", "address": "objednavky@efirthebrand.cz"},
@@ -504,6 +496,11 @@ def ppl_create_shipment_payload(request, order_id):
             }
         ],
     }
+    if product_type == "SMAR":
+        payload["shipments"][0]["specificDelivery"] = {
+            "parcelShopCode": str(order.vendor_id)
+        }
+
     return payload
 
 
@@ -552,17 +549,14 @@ def manual_payment_completed(request, order_id, vendor_type):
     return render(request, "stripe/completed.html", {"order": order})
 
 
-
-
-
 def manually_create_PPL(request, order_id):
     response = ppl_create_label_view(request, order_id)
 
     print(response)
-    
-    if response.status_code >= 400: # TODO this throws an error
+
+    if response.status_code >= 400:  # TODO this throws an error
         messages.error(request, "Vytvoření PPL štítku se nezdařilo.")
     else:
         messages.success(request, "PPL zásilka a štítek byly vytvořeny.")
 
-    return redirect("admin:orders_order_changelist") 
+    return redirect("admin:orders_order_changelist")

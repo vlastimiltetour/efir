@@ -67,7 +67,6 @@ class OrderAdmin(admin.ModelAdmin):
     def get_urls(self):
         urls = super().get_urls()
 
-
         custom_urls = [
             path(
                 "<int:order_id>/cancel/",
@@ -212,7 +211,7 @@ class OrderAdmin(admin.ModelAdmin):
     def download_label(self, obj):
         if obj.shipping not in ("P", "D"):
             return "-"
-        
+
         if obj.label:
             file_name = obj.label.split("/")[-1].replace(".pdf", "")
             url = reverse("orders:download_ppl_label", args=[file_name])
