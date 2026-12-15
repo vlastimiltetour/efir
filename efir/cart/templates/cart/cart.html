@@ -8,6 +8,41 @@
 <script type="text/javascript" src="https://www.ppl.cz/sources/map/main.js"
 async></script>
 <link rel="stylesheet" href="https://www.ppl.cz/sources/map/main.css">
+<style>
+   #ppl-parcelshop-map {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow: hidden;
+      height: 75vh;
+      height: 75svh;
+      min-height: min(480px, 100vh);
+      max-height: 760px;
+   }
+
+   #ppl-parcelshop-map iframe,
+   #ppl-parcelshop-map > div {
+      max-width: 100%;
+   }
+
+   #ppl-parcelshop-map iframe {
+      width: 100%;
+      height: 100%;
+   }
+
+   @media (max-width: 767.98px) {
+      #ppl-parcelshop-map {
+         margin: 0 0 1.5rem !important;
+         padding: 0;
+         min-height: min(480px, 100vh);
+      }
+
+      #ppl-parcelshop-map iframe {
+         height: 100%;
+      }
+   }
+</style>
 <script>
    document.addEventListener("DOMContentLoaded", function() {
     // Function to collect product details and submit to the third-party function
@@ -1345,7 +1380,6 @@ function checkIfCertificate() {
 
 
    function selectPPLShipping() {
-         alert("PPL je prozatím v zaváděcím režimu - v tuto chvíli doručujeme pouze v Česku. PPL is currently in a rollout mode - we only deliver in the Czech Republic at the moment.")
          const pplMap = document.getElementById("ppl-parcelshop-map");
          const shoppingCartPanel = document.getElementById("shopping-cart-panel")
 

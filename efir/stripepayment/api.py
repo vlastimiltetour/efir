@@ -207,8 +207,8 @@ def package_trigger(request):
 
 
 def download_pdf(batch_id, token, order_id):
-    '''
-    Download a pdf calling an endpoint'''
+    """
+    Download a pdf calling an endpoint"""
     logger.info("starting a download of the PDF")
     order = get_object_or_404(Order, id=order_id)
     url = f"{settings.API_BASE_URL}/shipment/batch/{batch_id}/label"

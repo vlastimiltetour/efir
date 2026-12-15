@@ -118,11 +118,12 @@ def download_ppl_label(request, file_name):
     fl = open(file_path, "rb")
     mime_type, _ = mimetypes.guess_type(file_path)
     response = HttpResponse(fl, content_type=mime_type)
-    response["Content-Disposition"] = "attachment; filename=%s" % file_name
+    response["Content-Disposition"] = (
+        'attachment; filename="%s"' % os.path.basename(file_path)
+    )
     return response
 
 
 def cleanup_orders(request):
     Order.objects.filter(shipped=True).update(shipped_sent=True)
     return HttpResponse("orders cleaned up")
-
