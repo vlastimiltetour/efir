@@ -118,8 +118,8 @@ def download_ppl_label(request, file_name):
     fl = open(file_path, "rb")
     mime_type, _ = mimetypes.guess_type(file_path)
     response = HttpResponse(fl, content_type=mime_type)
-    response["Content-Disposition"] = (
-        'attachment; filename="%s"' % os.path.basename(file_path)
+    response["Content-Disposition"] = 'attachment; filename="%s"' % os.path.basename(
+        file_path
     )
     return response
 
