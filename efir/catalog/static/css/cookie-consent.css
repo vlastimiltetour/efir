@@ -36,7 +36,7 @@ body {
   border-radius: 10px;
   box-shadow: 1px 7px 14px -5px rgba(0,0,0,0.15);
   text-align: center;
-  z-index: 999997; /* this is ordering of the layers, higher number gets more priority https://www.delftstack.com/howto/css/css-bring-to-front/*/
+  z-index: 999996; /* this is ordering of the layers, higher number gets more priority https://www.delftstack.com/howto/css/css-bring-to-front/*/
 }
 .wrapper.hide{
   opacity: 0;
