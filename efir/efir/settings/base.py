@@ -234,37 +234,3 @@ STATICFILES_DIRS = (BASE_DIR / "static",)
 # Local media files
 MEDIA_ROOT = BASE_DIR / "mediafiles"
 
-
-# oddeleny pro prod spaces
-
-# Spaces settings
-# https://stackoverflow.com/questions/76940089/signaturedoesnotmatch-digitalocean-spaces-boto3-django-storages-django
-AWS_ACCESS_KEY_ID = str(os.getenv("AWS_ACCESS_KEY_ID"))
-AWS_SECRET_ACCESS_KEY = str(os.getenv("AWS_SECRET_ACCESS_KEY"))
-AWS_STORAGE_BUCKET_NAME = "etb"
-AWS_DEFAULT_ACL = "public-read"
-AWS_S3_ENDPOINT_URL = f"https://{AWS_STORAGE_BUCKET_NAME}.fra1.digitaloceanspaces.com"
-
-AWS_S3_REGION_NAME = "fra1"
-
-AWS_S3_OBJECT_PARAMETERS = {
-    "CacheControl": "max-age=86400",
-    "ACL": "public-read",  # THIS LINE IS OPTIONAL
-}
-
-# static settings
-# AWS_LOCATION = 'static'
-
-
-# Static files settings: this works
-STATIC_URL = "https://etb.fra1.cdn.digitaloceanspaces.com/static/"
-STATICFILES_STORAGE = "storages.backends.s3boto3.S3Boto3Storage"
-
-
-# Public media files
-AWS_PUBLIC_MEDIA_LOCATION = "media"
-DEFAULT_FILE_STORAGE = "efir.settings.storage_backends.MediaStorage"
-MEDIA_URL = f"https://etb.fra1.cdn.digitaloceanspaces.com/{AWS_PUBLIC_MEDIA_LOCATION}/"
-
-
-APPEND_SLASH = True

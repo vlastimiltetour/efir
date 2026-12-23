@@ -62,17 +62,18 @@ jobs:
 
       - name: Collect static files
         env:
-          DJANGO_SETTINGS_MODULE: efir.settings.local
+          DJANGO_SETTINGS_MODULE: efir.settings.prod_spaces
           SECRET_KEY: ci-only-static-collection-key
           DEBUG: "True"
           RECAPTCHA_PUBLIC_KEY: ci-only-public-key
           RECAPTCHA_PRIVATE_KEY: ci-only-private-key
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         run: python efir/manage.py collectstatic --no-input
 
       - name: Upload static files to DigitalOcean Spaces
         env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+       
         run: >-
           /tmp/awscli-env/bin/aws s3 sync efir/staticfiles/ s3://etb/static/
           --endpoint-url https://fra1.digitaloceanspaces.com
@@ -80,7 +81,7 @@ jobs:
           --acl public-read
           --cache-control max-age=86400
 
-      - name: Deploy via SSH to DigitalOcean
+      - name: Backup of the Database 
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.DO_HOST }}
