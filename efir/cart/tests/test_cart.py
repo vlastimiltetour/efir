@@ -98,3 +98,8 @@ def test_clear_removes_cart_from_session(cart, product):
     assert "cart" not in cart.session
     assert len(cart) == 0
     assert cart.session.modified is True
+
+
+def test_country_delivery(cart, product):
+    cart.add(product)
+    
