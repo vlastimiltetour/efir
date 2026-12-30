@@ -166,7 +166,7 @@ class Cart:
             print("country", country)
 
         shipping_type = self.shipping
-        # price
+        
         ppl_prices = {
             "CZ": 299,
             "PL": 430,
